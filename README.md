@@ -1,537 +1,537 @@
-
-
-Priority 1
-Search your machine for:
-Plain Text
-ojdbc6.jar
- how to search this 
-
-
-Tell me whether Remove is enabled for:
-Plain Text
-json-taglib-0.4.1.jar
-jdt-compiler-3.1.1.jar remove button is enabled 
-
-
-Priority 3
-Check :
-Plain Text
-Does the folder exist? this folder doesn't exist
-
-Perfect. We now know exactly what to do.
-
-1. Search for ojdbc6.jar
-In Windows:
-
-Open File Explorer
-Click This PC
-In the search box (top right), type:
-
-
-ojdbc6.jar
-Wait for the search to finish.
-
-Also search:
-
-
-
-ojdbc*.jar
-Sometimes you'll find:
-
-
-
-ojdbc6.jar
-ojdbc7.jar
-ojdbc8.jar
-Since you already have:
-
-
-
-D:\client32 12c
-check these folders manually too:
-
-
-
-D:\client32 12c
-D:\ORACLEXE
-Look for:
-
-
-
-jdbc
-lib
-product
-instantclient
-2. Remove the old json-taglib and jdt entries
-Since Remove is enabled:
-
-Go to:
-
-
-
-Project Properties
-→ Java Build Path
-→ Libraries
-Remove:
-
-
-
-json-taglib-0.4.1.jar
-jdt-compiler-3.1.1.jar
-Reason:
-
-json-taglib-0.4.1.jar is already available in Maven Dependencies.
-jdt-compiler-3.1.1.jar is an old external reference from another developer's laptop.
-Then:
-
-
-
-Apply
-→ Apply and Close
-3. Ignore D:\Product for now
-Since:
-
-
-
-D:\Product
-doesn't exist, those jars were from someone else's machine.
-
-Remove these build path entries too:
-
-
-
-edb-jdbc18.jar
-postgresql-42.7.0 1.jar
-We can add the correct drivers later when your team gives the DB setup details.
-
-After removing all 4 entries
-Remove:
-
-
-
-json-taglib-0.4.1.jar
-jdt-compiler-3.1.1.jar
-edb-jdbc18.jar
-postgresql-42.7.0 1.jar
-Then run:
-
-
-
-Right Click Project
-→ Maven
-→ Update Project
-Then:
-
-
-
-Project
-→ Clean
-Expected result
-The remaining errors should likely become only:
-
-
-
-Missing artifact oracle:ojdbc6:11.2.0.3
-Can not find tag library descriptor for FusionCharts
-Tomcat runtime unbound (if not configured)
-Tell me how many errors remain after removing those 4 library entries and cleaning the project.
-
-
-
-
-
-
-Description	Resource	Path	Location	Type
-Can not find the tag library descriptor for "http://www.fusioncharts.com/jsp/core"	incidentDashboard.jsp	/Ujjivan/src/main/webapp/WEB-INF/dashboard	line 4	JSP Problem
-Missing artifact oracle:ojdbc6:jar:11.2.0.3	pom.xml	/Ujjivan	line 432	Maven Dependency Problem
-oracle:ojdbc6:jar:11.2.0.3 was not found in http://forplay.googlecode.com/svn/mavenrepo during a previous attempt. This failure was cached in the local repository and resolution is not reattempted until the update interval of forplay-legacy has elapsed or updates are forced	pom.xml	/Ujjivan	line 432	Language Servers
-oracle:ojdbc6:jar:11.2.0.3 was not found in https://repo.maven.apache.org/maven2 during a previous attempt. This failure was cached in the local repository and resolution is not reattempted until the update interval of Central has elapsed or updates are forced	pom.xml	/Ujjivan	line 432	Language Servers
-The container 'Maven Dependencies' references non existing library 'C:\Users\hemaprabhag\.m2\repository\oracle\ojdbc6\11.2.0.3\ojdbc6-11.2.0.3.jar'	Ujjivan		Build path	Build Path Problem
-The project cannot be built until build path errors are resolved	Ujjivan		Unknown	Java Problem
- these are the errors now
-
-Excellent. 🎉 You've gone from a broken project to only 6 errors, and really there are only 2 actual issues left.
-
-Remaining Issue 1: Oracle JDBC Driver (Main Blocker)
-Current errors:
-
-
-
-Missing artifact oracle:ojdbc6:jar:11.2.0.3
-
-
-The container 'Maven Dependencies' references non existing library
-C:\Users\hemaprabhag\.m2\repository\oracle\ojdbc6\11.2.0.3\ojdbc6-11.2.0.3.jar
-Do this now
-Search your system for:
-
-
-
-ojdbc6.jar
-or
-
-
-
-ojdbc*.jar
-Especially check:
-
-
-
-D:\client32 12c
-D:\ORACLEXE
-If you find:
-
-
-
-ojdbc6.jar
-tell me the full path.
-
-If you don't find it, ask your teammate:
-
-Can you share the ojdbc6.jar (version 11.2.0.3) used by the project? Maven cannot resolve oracle:ojdbc6:11.2.0.3.
-
-This is the only dependency currently preventing Maven from building successfully.
-
-Remaining Issue 2: FusionCharts JSP Library
-Error:
-
-
-
-Can not find the tag library descriptor for
-http://www.fusioncharts.com/jsp/core
-This does not stop the whole project from building.
-
-It means:
-
-
-
-jsp isn’t fully supported. Syntax highlighting is based on Plain Text.
-
-<%@ taglib prefix="fc" uri="http://www.fusioncharts.com/jsp/core" %>
-exists in:
-
-
-
-incidentDashboard.jsp
-but the FusionCharts JSP jar is missing.
-
-We'll handle this after the Oracle driver issue, because right now Oracle is the true blocker.
-
-What NOT to worry about anymore
-✅ AWS jars fixed
-
-✅ Jackson jars fixed
-
-✅ HTTPClient jars fixed
-
-✅ json-taglib fixed
-
-✅ PostgreSQL/EDB manual references removed
-
-✅ KMS Patch references removed
-
-Also Configure Tomcat
-I noticed earlier:
-
-
-
-Apache Tomcat v8.0 (unbound)
-If not already done:
-
-
-
-Window
-→ Preferences
-→ Server
-→ Runtime Environments
-→ Add
-→ Apache Tomcat v8.0
-Point it to:
-
-
-
-D:\apache-tomcat-8.0.32
-Then Apply and Close.
-
-Next Step
-Please search:
-
-
-
-ojdbc*.jar
-on your laptop and tell me exactly what files you find and their locations.
-
-Once we get ojdbc6.jar, we can likely reduce the errors to just the FusionCharts warning and be ready to deploy.
-
-
-
-
-
-
-ojdbc6.jar this is not present in D:\client32 12c
-D:\ORACLEXE but i have other bank setup in my system and when i search ojdbc6.jar in m pc i am getting multiple search result
-Perfect! That's actually what I hoped to hear. ✅
-
-If Windows is showing multiple ojdbc6.jar files, then you probably don't need to download anything.
-
-Do this
-When you search for:
-
-
-
-ojdbc6.jar
-send me either:
-
-A screenshot of the search results, or
-The full paths of the files found.
-For example:
-
-
-
-D:\SomeBank\lib\ojdbc6.jar
-D:\AnotherProject\WEB-INF\lib\ojdbc6.jar
-C:\Oracle\...
-What we'll do next
-If one of the results is:
-
-
-
-ojdbc6.jar
-we can copy it into Maven's expected location:
-
-
-
-C:\Users\hemaprabhag\.m2\repository\oracle\ojdbc6\11.2.0.3\
-and rename it to:
-
-
-
-ojdbc6-11.2.0.3.jar
-Then run:
-
-
-
-Right Click Project
-→ Maven
-→ Update Project
-and the Oracle error should disappear.
-
-Important
-Do not randomly choose one yet.
-
-Some projects use:
-
-
-
-ojdbc6.jar
-ojdbc7.jar
-ojdbc8.jar
-and the version matters.
-
-Send me the search results (or screenshot), and I'll tell you which file is the safest one to use for this Java 1.7 project. Since your project is configured for:
-
-
-
-<java-version>1.7</java-version>
-an ojdbc6.jar from another Java 7-era banking application is usually exactly what we need.
-
-
-
-
-
-
-image.png
-i am getting like this
-Perfect! 🎉 This screenshot shows exactly what we need.
-
-I can see:
-
-
-
-D:\SadadRecon\.m2_5.5.9\repository\oracle\ojdbc6\11.2.0.3\ojdbc6-11.2.0.3.jar
-and it is a real JAR file (size ~2.58 MB), not just a .lastUpdated file.
-
-Fix Oracle Error
-Step 1: Open this folder
-
-
-D:\SadadRecon\.m2_5.5.9\repository\oracle\ojdbc6\11.2.0.3\
-You should see:
-
-
-
-ojdbc6-11.2.0.3.jar
-Step 2: Create the target folder
-Go to:
-
-
-
-C:\Users\hemaprabhag\.m2\repository\oracle\ojdbc6\
-If folders don't exist, create:
-
-
-
-oracle
-└── ojdbc6
-    └── 11.2.0.3
-So final path becomes:
-
-
-
-C:\Users\hemaprabhag\.m2\repository\oracle\ojdbc6\11.2.0.3
-Step 3: Copy the JAR
-Copy:
-
-
-
-D:\SadadRecon\.m2_5.5.9\repository\oracle\ojdbc6\11.2.0.3\ojdbc6-11.2.0.3.jar
-to
-
-
-
-C:\Users\hemaprabhag\.m2\repository\oracle\ojdbc6\11.2.0.3\
-Step 4: Refresh Maven
-In Eclipse:
-
-
-
-Right Click Ujjivan
-→ Maven
-→ Update Project
-→ Force Update of Snapshots/Releases
-→ OK
-Then:
-
-
-
-Project
-→ Clean
-Expected Result
-These errors should disappear:
-
-
-
-Missing artifact oracle:ojdbc6:jar:11.2.0.3
-
-
-The container 'Maven Dependencies' references non existing library
-C:\Users\hemaprabhag\.m2\repository\oracle\ojdbc6\11.2.0.3\ojdbc6-11.2.0.3.jar
-After that, you will most likely be left with only:
-
-
-
-Can not find the tag library descriptor for
-http://www.fusioncharts.com/jsp/core
-which is a separate FusionCharts JSP library issue and usually much easier to fix.
-
-👉 Copy the JAR, run Maven Update + Clean, and tell me how many errors remain afterward.
-
-
-
-
-
-
-Description	Resource	Path	Location	Type
-Can not find the tag library descriptor for "http://www.fusioncharts.com/jsp/core"	incidentDashboard.jsp	/Ujjivan/src/main/webapp/WEB-INF/dashboard	line 4	JSP Problem
-Compiling for Java version '1.7' is no longer supported. Minimal supported version is '1.8'	Base64.java	/Ujjivan/src/main/java	line 0	Java Problem
-Compiling for Java version '1.7' is no longer supported. Minimal supported version is '1.8'	LoggerUpdater.java	/Ujjivan/src/test/java	line 0	Java Problem
-oracle:ojdbc6:jar:11.2.0.3 was not found in http://forplay.googlecode.com/svn/mavenrepo during a previous attempt. This failure was cached in the local repository and resolution is not reattempted until the update interval of forplay-legacy has elapsed or updates are forced	pom.xml	/Ujjivan	line 432	Language Servers
-oracle:ojdbc6:jar:11.2.0.3 was not found in https://repo.maven.apache.org/maven2 during a previous attempt. This failure was cached in the local repository and resolution is not reattempted until the update interval of Central has elapsed or updates are forced	pom.xml	/Ujjivan	line 432	Language Servers
-
-Very good progress. The Oracle JAR is now being picked up because the original "Missing artifact oracle:ojdbc6:jar:11.2.0.3" error is gone. You're down to 3 real issues:
-
-1. Java 1.7 is not supported (Current blocker)
-You now have:
-
-
-
-Compiling for Java version '1.7' is no longer supported.
-Minimal supported version is '1.8'
-This means your Eclipse/Maven compiler is using a newer JDK that refuses to compile Java 7 source level.
-
-Check your Java version
-Open Command Prompt and run:
-
-
-
-java -version
-and
-
-
-
-javac -version
-Tell me the output.
-
-Also check installed JDKs
-Look in:
-
-
-
-C:\Program Files\Java
-and tell me what folders are there.
-
-Examples:
-
-
-
-jdk1.8.0_202
-jdk-17
-jdk-21
-2. Oracle warning remains in Maven cache
-These two messages:
-
-
-
-oracle:ojdbc6:jar:11.2.0.3 was not found...
-are usually cached messages.
-
-After we fix Java, run:
-
-
-
-Right Click Project
-→ Maven
-→ Update Project
-→ Force Update of Snapshots/Releases
-If the jar is correctly copied, these warnings normally disappear.
-
-3. FusionCharts JSP library
-
-
-Can not find the tag library descriptor for
-http://www.fusioncharts.com/jsp/core
-This is likely due to a missing FusionCharts JSP jar.
-
-Don't spend time on it yet.
-
-First let's fix the Java version issue because the project cannot build until that is resolved.
-
-Next step
-Send me:
-
-
-
-java -version
-javac -version
-and tell me what is inside:
-
-
-
-C:\Program Files\Java
-Once I know your installed JDK versions, I'll tell you exactly how to configure Eclipse for this Java 7-era project.
-
-
-
-
-
-
-java version "17.0.4.1" 2022-08-18 LTS
-Java(TM) SE Runtime Environment (build 17.0.4.1+1-LTS-2)
-Java HotSpot(TM) 64-Bit Server VM (build 17.0.4.1+1-LTS-2, mixed mode, sharing) this result in cmd for java -version 
-
-
-jdk 1.8.0_291 
-jdk-17.0.4.1
-jdk 1.8.0_291
-
-You've used your daily chat limit. Please try again tomorrow.Share feedback
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<groupId>com.fss.recon</groupId>
+	<artifactId>Ujjivan</artifactId>
+	<name>Ujjivan</name>
+	<packaging>war</packaging>
+	<version>1.0.0-BUILD-SNAPSHOT</version>
+	<properties>
+		<java-version>1.7</java-version>
+		<org.springframework-version>4.0.3.RELEASE</org.springframework-version>
+		<org.aspectj-version>1.7.4</org.aspectj-version>
+		<org.slf4j-version>1.7.5</org.slf4j-version>
+		<hibernate.version>4.3.5.Final</hibernate.version>
+	</properties>
+	<dependencies>
+		<!-- Spring -->
+		<dependency>
+			<groupId>commons-collections</groupId>
+			<artifactId>commons-collections</artifactId>
+			<version>3.2.1</version>
+		</dependency>
+
+		<dependency>
+			<groupId>net.sf.json-lib</groupId>
+			<artifactId>json-lib</artifactId>
+			<version>2.4</version>
+			<classifier>jdk15</classifier>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework</groupId>
+			<artifactId>spring-context</artifactId>
+			<version>${org.springframework-version}</version>
+			<exclusions>
+				<!-- Exclude Commons Logging in favor of SLF4j -->
+				<exclusion>
+					<groupId>commons-logging</groupId>
+					<artifactId>commons-logging</artifactId>
+				</exclusion>
+			</exclusions>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework</groupId>
+			<artifactId>spring-webmvc</artifactId>
+			<version>${org.springframework-version}</version>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework</groupId>
+			<artifactId>spring-tx</artifactId>
+			<version>${org.springframework-version}</version>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework</groupId>
+			<artifactId>spring-context-support</artifactId>
+			<version>${org.springframework-version}</version>
+		</dependency>
+
+		<!-- Added By Kaviraj.J -->
+		<!-- Quartz framework -->
+		<dependency>
+			<groupId>org.quartz-scheduler</groupId>
+			<artifactId>quartz</artifactId>
+			<version>2.2.1</version>
+		</dependency>
+
+		<!-- Hibernate -->
+		<dependency>
+			<groupId>org.hibernate</groupId>
+			<artifactId>hibernate-core</artifactId>
+			<version>${hibernate.version}</version>
+		</dependency>
+		<dependency>
+			<groupId>org.hibernate</groupId>
+			<artifactId>hibernate-entitymanager</artifactId>
+			<version>${hibernate.version}</version>
+		</dependency>
+		<!-- ORACLE JDBC driver, need install yourself -->
+
+		<!-- Apache Commons DBCP -->
+		<dependency>
+			<groupId>commons-dbcp</groupId>
+			<artifactId>commons-dbcp</artifactId>
+			<version>1.4</version>
+		</dependency>
+		<!-- Spring ORM -->
+		<dependency>
+			<groupId>org.springframework</groupId>
+			<artifactId>spring-orm</artifactId>
+			<version>${org.springframework-version}</version>
+		</dependency>
+
+		<!-- AspectJ -->
+		<dependency>
+			<groupId>org.aspectj</groupId>
+			<artifactId>aspectjrt</artifactId>
+			<version>${org.aspectj-version}</version>
+		</dependency>
+
+		<!-- Logging -->
+		<dependency>
+			<groupId>org.slf4j</groupId>
+			<artifactId>slf4j-api</artifactId>
+			<version>${org.slf4j-version}</version>
+		</dependency>
+		<dependency>
+			<groupId>org.slf4j</groupId>
+			<artifactId>jcl-over-slf4j</artifactId>
+			<version>${org.slf4j-version}</version>
+			<scope>runtime</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.slf4j</groupId>
+			<artifactId>slf4j-log4j12</artifactId>
+			<version>${org.slf4j-version}</version>
+			<scope>runtime</scope>
+		</dependency>
+		<dependency>
+			<groupId>log4j</groupId>
+			<artifactId>log4j</artifactId>
+			<version>1.2.15</version>
+			<exclusions>
+				<exclusion>
+					<groupId>javax.mail</groupId>
+					<artifactId>mail</artifactId>
+				</exclusion>
+				<exclusion>
+					<groupId>javax.jms</groupId>
+					<artifactId>jms</artifactId>
+				</exclusion>
+				<exclusion>
+					<groupId>com.sun.jdmk</groupId>
+					<artifactId>jmxtools</artifactId>
+				</exclusion>
+				<exclusion>
+					<groupId>com.sun.jmx</groupId>
+					<artifactId>jmxri</artifactId>
+				</exclusion>
+			</exclusions>
+			<scope>compile</scope>
+		</dependency>
+		<dependency>
+			<groupId>javax.xml.registry</groupId>
+			<artifactId>javax.xml.registry-api</artifactId>
+			<version>1.0.5</version>
+		</dependency>
+		<dependency>
+			<groupId>com.google.code.gson</groupId>
+			<artifactId>gson</artifactId>
+			<version>2.3</version>
+		</dependency>
+		<dependency>
+			<groupId>net.sourceforge.jexcelapi</groupId>
+			<artifactId>jxl</artifactId>
+			<version>2.6</version>
+		</dependency>
+		<dependency>
+			<groupId>net.lingala.zip4j</groupId>
+			<artifactId>zip4j</artifactId>
+			<version>1.3.1</version>
+		</dependency>
+		<dependency>
+			<groupId>com.itextpdf.tool</groupId>
+			<artifactId>xmlworker</artifactId>
+			<version>1.1.3</version>
+		</dependency>
+		<!-- <dependency> <groupId>com.lowagie</groupId> <artifactId>itext</artifactId> 
+			<version>2.1.5</version> </dependency> -->
+
+
+		<dependency>
+			<groupId>javax.validation</groupId>
+			<artifactId>validation-api</artifactId>
+			<version>1.0.0.GA</version>
+		</dependency>
+		<dependency>
+			<groupId>org.hibernate</groupId>
+			<artifactId>hibernate-validator</artifactId>
+			<version>4.0.2.GA</version>
+		</dependency>
+		<dependency>
+			<groupId>javax.mail</groupId>
+			<artifactId>mail</artifactId>
+			<version>1.4</version>
+		</dependency>
+		<dependency>
+			<groupId>org.freemarker</groupId>
+			<artifactId>freemarker</artifactId>
+			<version>2.3.14</version>
+		</dependency>
+
+
+		<dependency>
+			<groupId>org.springframework</groupId>
+			<artifactId>spring-struts</artifactId>
+			<version>3.0.5.RELEASE</version>
+		</dependency>
+
+		<!-- @Inject -->
+		<dependency>
+			<groupId>javax.inject</groupId>
+			<artifactId>javax.inject</artifactId>
+			<version>1</version>
+		</dependency>
+
+		<!-- Servlet -->
+		<dependency>
+			<groupId>javax.servlet</groupId>
+			<artifactId>servlet-api</artifactId>
+			<version>2.5</version>
+			<scope>provided</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.json</groupId>
+			<artifactId>json</artifactId>
+			<version>20140107</version>
+		</dependency>
+		<dependency>
+			<groupId>displaytag</groupId>
+			<artifactId>displaytag</artifactId>
+			<version>1.0</version>
+		</dependency>
+		<dependency>
+			<groupId>commons-codec</groupId>
+			<artifactId>commons-codec</artifactId>
+			<version>1.5</version>
+		</dependency>
+		<!-- <dependency> <groupId>org.codehaus.jackson</groupId> <artifactId>jackson-mapper-asl</artifactId> 
+			<version>1.4.2</version> </dependency> <dependency> <groupId>org.codehaus.jackson</groupId> 
+			<artifactId>jackson-core-asl</artifactId> <version>1.4.2</version> </dependency> -->
+		<dependency>
+			<groupId>org.codehaus.jackson</groupId>
+			<artifactId>jackson-core-asl</artifactId>
+			<version>1.9.2</version>
+		</dependency>
+		<dependency>
+			<groupId>org.codehaus.jackson</groupId>
+			<artifactId>jackson-mapper-asl</artifactId>
+			<version>1.9.2</version>
+		</dependency>
+
+
+		<dependency>
+			<groupId>atg.taglib.json</groupId>
+			<artifactId>json-taglib</artifactId>
+			<version>0.4.1</version>
+			<scope>system</scope>
+			<systemPath>${user.home}\.m2\repository\atg\taglib\json\json-taglib\0.4.1\json-taglib-0.4.1.jar</systemPath>
+
+		</dependency>
+
+		<dependency>
+			<groupId>javax.servlet.jsp</groupId>
+			<artifactId>jsp-api</artifactId>
+			<version>2.1</version>
+			<scope>provided</scope>
+		</dependency>
+		<dependency>
+			<groupId>javax.servlet</groupId>
+			<artifactId>jstl</artifactId>
+			<version>1.2</version>
+		</dependency>
+
+		<!-- Test -->
+		<!-- <dependency> <groupId>junit</groupId> <artifactId>junit</artifactId> 
+			<version>4.7</version> <scope>test</scope> </dependency> <dependency> <groupId>commons-beanutils</groupId> 
+			<artifactId>commons-beanutils</artifactId> <version>1.9.2</version> </dependency> -->
+
+		<dependency>
+			<groupId>commons-beanutils</groupId>
+			<artifactId>commons-beanutils</artifactId>
+			<version>1.8.3</version>
+		</dependency>
+
+		<dependency>
+			<groupId>commons-digester</groupId>
+			<artifactId>commons-digester</artifactId>
+			<version>2.1</version>
+		</dependency>
+
+		<dependency>
+			<groupId>commons-fileupload</groupId>
+			<artifactId>commons-fileupload</artifactId>
+			<version>1.2.1</version>
+		</dependency>
+
+		<dependency>
+			<groupId>commons-io</groupId>
+			<artifactId>commons-io</artifactId>
+			<version>1.4</version>
+		</dependency>
+		<dependency>
+			<groupId>commons-lang</groupId>
+			<artifactId>commons-lang</artifactId>
+			<version>2.3</version>
+		</dependency>
+		<dependency>
+			<groupId>commons-logging</groupId>
+			<artifactId>commons-logging</artifactId>
+			<version>1.1.3</version>
+		</dependency>
+		<dependency>
+			<groupId>org.apache.directory.studio</groupId>
+			<artifactId>org.apache.commons.io</artifactId>
+			<version>2.4</version>
+		</dependency>
+		<!-- <dependency> <groupId>commons-collections</groupId> <artifactId>commons-collections</artifactId> 
+			<version>3.0</version> </dependency> -->
+
+
+		<dependency>
+			<groupId>com.itextpdf</groupId>
+			<artifactId>itextpdf</artifactId>
+			<version>5.2.1</version>
+		</dependency>
+
+		<!-- Uncommented by Anil Kumar D on 06/06/2016 -->
+		<dependency>
+			<groupId>org.bouncycastle</groupId>
+			<artifactId>bcprov-jdk16</artifactId>
+			<version>1.46</version>
+		</dependency>
+
+		<dependency>
+			<groupId>org.bouncycastle</groupId>
+			<artifactId>bcmail-jdk16</artifactId>
+			<version>1.46</version>
+		</dependency>
+
+		<dependency>
+			<groupId>com.lowagie</groupId>
+			<artifactId>itext</artifactId>
+			<version>2.1.5</version>
+			<exclusions>
+				<exclusion>  <!-- declare the exclusion here -->
+					<groupId>bouncycastle</groupId>
+					<artifactId>bcprov-jdk14</artifactId>
+				</exclusion>
+				<exclusion>
+					<groupId>bouncycastle</groupId>
+					<artifactId>bcmail-jdk14</artifactId>
+				</exclusion>
+			</exclusions>
+		</dependency>
+
+		<dependency>
+			<groupId>org.apache.poi</groupId>
+			<artifactId>poi</artifactId>
+			<version>3.9</version>
+		</dependency>
+		<dependency>
+			<groupId>org.apache.poi</groupId>
+			<artifactId>poi-ooxml</artifactId>
+			<version>3.9</version>
+		</dependency>
+		<dependency>
+			<groupId>net.sf.jasperreports</groupId>
+			<artifactId>jasperreports</artifactId>
+			<version>4.5.1</version>
+		</dependency>
+
+		<!-- Added by Mohan Raj for SMS -->
+		<dependency>
+			<groupId>org.apache.axis</groupId>
+			<artifactId>axis</artifactId>
+			<version>1.4</version>
+		</dependency>
+
+		<dependency>
+			<groupId>javax.xml</groupId>
+			<artifactId>jaxrpc-api</artifactId>
+			<version>1.1</version>
+		</dependency>
+
+		<dependency>
+			<groupId>commons-discovery</groupId>
+			<artifactId>commons-discovery</artifactId>
+			<version>0.5</version>
+		</dependency>
+
+		<dependency>
+			<groupId>wsdl4j</groupId>
+			<artifactId>wsdl4j</artifactId>
+			<version>1.6.2</version>
+		</dependency>
+
+		<dependency>
+			<groupId>com.jcraft</groupId>
+			<artifactId>jsch</artifactId>
+			<version>0.1.53</version>
+		</dependency>
+
+		<!-- Ended by Mohan Raj for SMS -->
+		<!-- Added by vinoth for Syslog -->
+		<dependency>
+			<groupId>org.syslog4j</groupId>
+			<artifactId>syslog4j</artifactId>
+			<version>0.9.30</version>
+		</dependency>
+		<!-- Ends by vinoth -->
+
+		<!-- Added by Kaviraj for Date Difference -->
+		<dependency>
+			<groupId>joda-time</groupId>
+			<artifactId>joda-time</artifactId>
+			<version>2.5</version>
+		</dependency>
+		<!-- Ends -->
+		<dependency>
+			<groupId>com.thoughtworks.xstream</groupId>
+			<artifactId>xstream</artifactId>
+			<version>1.4.7</version>
+		</dependency>
+
+		<!--Un commented to resolve issue while deploying in demo web logic by 
+			Mohan Raj.V -->
+		<dependency>
+			<groupId>com.sun.faces</groupId>
+			<artifactId>jsf-api</artifactId>
+			<version>2.0.3</version>
+			<scope>compile</scope>
+		</dependency>
+		<dependency>
+			<groupId>com.sun.faces</groupId>
+			<artifactId>jsf-impl</artifactId>
+			<version>2.0.3</version>
+			<scope>compile</scope>
+		</dependency>
+
+		<!-- https://mvnrepository.com/artifact/oracle/ojdbc6 -->
+		<dependency>
+			<groupId>oracle</groupId>
+			<artifactId>ojdbc6</artifactId>
+			<version>11.2.0.3</version>
+		</dependency>
+
+		<dependency>
+			<groupId>org.reactivestreams</groupId>
+			<artifactId>reactive-streams</artifactId>
+			<version>1.0.4</version>
+		</dependency>
+
+		<!-- add 18052022 -->
+		<dependency>
+			<groupId>org.apache.logging.log4j</groupId>
+			<artifactId>log4j-1.2-api</artifactId>
+			<version>2.17.1</version>
+
+
+		</dependency>
+
+
+		<dependency>
+
+			<groupId>org.apache.logging.log4j</groupId>
+
+			<artifactId>log4j-api</artifactId>
+
+			<version>2.17.1</version>
+
+		</dependency>
+
+
+
+		<dependency>
+
+			<groupId>org.apache.logging.log4j</groupId>
+
+			<artifactId>log4j-core</artifactId>
+
+			<version>2.17.1</version>
+
+		</dependency>
+		<!-- add 18052022 -->
+ 
+		<!-- https://mvnrepository.com/artifact/com.amazonaws/aws-java-sdk-kms -->
+		<dependency>
+		    <groupId>com.amazonaws</groupId>
+		    <artifactId>aws-java-sdk-kms</artifactId>
+		    <version>1.12.770</version>
+		</dependency>
+
+
+	</dependencies>
+
+	<repositories>
+		<repository>
+			<id>forplay-legacy</id>
+			<url>http://forplay.googlecode.com/svn/mavenrepo</url>
+		</repository>
+	</repositories>
+
+	<build>
+		<plugins>
+			<plugin>
+				<artifactId>maven-eclipse-plugin</artifactId>
+				<version>2.9</version>
+				<configuration>
+					<additionalProjectnatures>
+						<projectnature>org.springframework.ide.eclipse.core.springnature</projectnature>
+					</additionalProjectnatures>
+					<additionalBuildcommands>
+						<buildcommand>org.springframework.ide.eclipse.core.springbuilder</buildcommand>
+					</additionalBuildcommands>
+					<downloadSources>true</downloadSources>
+					<downloadJavadocs>true</downloadJavadocs>
+				</configuration>
+			</plugin>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-compiler-plugin</artifactId>
+				<version>2.5.1</version>
+				<configuration>
+					<source>1.7</source>
+					<target>1.7</target>
+					<compilerArgument>-Xlint:all</compilerArgument>
+					<showWarnings>true</showWarnings>
+					<showDeprecation>true</showDeprecation>
+				</configuration>
+			</plugin>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-surefire-plugin</artifactId>
+				<version>2.12.4</version>
+				<configuration>
+					<skipTests>true</skipTests>
+				</configuration>
+			</plugin>
+			<!-- <plugin> <groupId>org.codehaus.mojo</groupId> <artifactId>exec-maven-plugin</artifactId> 
+				<version>1.2.1</version> <configuration> <mainClass>org.test.int1.Main</mainClass> 
+				</configuration> </plugin> -->
+		</plugins>
+
+		<finalName>${project.artifactId}</finalName>
+	</build>
+</project>
